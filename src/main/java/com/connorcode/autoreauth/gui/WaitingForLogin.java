@@ -47,10 +47,10 @@ public class WaitingForLogin extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
         if (!semaphore.hasQueuedThreads()) Main.client.gui.setScreen(parent);
 
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
         var txt = Main.client.font;
 
         var title = Component.literal("AutoReauth").withStyle(ChatFormatting.BOLD);
