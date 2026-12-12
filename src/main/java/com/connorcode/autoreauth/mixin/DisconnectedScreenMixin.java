@@ -26,9 +26,10 @@ public class DisconnectedScreenMixin extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        renderAuthStatus(context, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+
+        renderAuthStatus(context, context.mouseX(), context.mouseY());
     }
 
     // Note: for compatibility with meteor client, the tick method is in MinecraftClientMixin
