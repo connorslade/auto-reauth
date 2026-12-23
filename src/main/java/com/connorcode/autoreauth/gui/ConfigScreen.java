@@ -114,7 +114,7 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
         var selected = this.accountList.getSelected();
         var uuid = Optional.ofNullable(selected).map(x -> x.account.uuid());
 
@@ -125,7 +125,7 @@ public class ConfigScreen extends Screen {
 
         // ↓ eh prob shouldn't call this every frame but like whatever...
         this.accountList.refreshEntries();
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     private Button.Builder callbackButton(Function<Boolean, String> callback) {
@@ -177,8 +177,7 @@ public class ConfigScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-            assert minecraft != null;
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             var skin = minecraft.playerSkinRenderCache().getOrDefault(ResolvableProfile.createUnresolved(this.account.uuid())).playerSkin();
             PlayerFaceExtractor.extractRenderState(context, skin, this.getContentX(), this.getContentY(), this.getHeight() - 4);
 

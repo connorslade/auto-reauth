@@ -39,8 +39,8 @@ public class RealmsMainScreenMixin extends Screen {
     }
 
     @Inject(at = @At("TAIL"), method = "extractRenderState")
-    private void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        this.hovered = renderAuthStatus(context, mouseX, mouseY);
+    private void render(GuiGraphicsExtractor context, CallbackInfo ci) {
+        this.hovered = renderAuthStatus(context, context.mouseX(), context.mouseY());
     }
 
     @Inject(at = @At("TAIL"), method = "tick")
@@ -48,7 +48,7 @@ public class RealmsMainScreenMixin extends Screen {
         tickAuthStatus(this);
     }
 
-    @Inject(at = @At("HEAD"), method = "Lcom/mojang/realmsclient/RealmsMainScreen;lambda$init$5(Lcom/mojang/realmsclient/RealmsAvailability$Result;)V", cancellable = true)
+    @Inject(at = @At("HEAD"), method = "lambda$init$4(Lcom/mojang/realmsclient/RealmsAvailability$Result;)V", cancellable = true)
     void onRealmsAvailabilityInfo(RealmsAvailability.Result info, CallbackInfo ci) {
         if (!config.auto || info.type() != RealmsAvailability.Type.AUTHENTICATION_ERROR) return;
 

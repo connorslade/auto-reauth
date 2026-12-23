@@ -22,8 +22,8 @@ public abstract class WaitingScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
         var txt = Main.client.font;
 
         var title = Component.literal("AutoReauth").withStyle(Style.EMPTY.withBold(true));

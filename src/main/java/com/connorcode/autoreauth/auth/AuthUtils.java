@@ -8,6 +8,8 @@ import com.mojang.realmsclient.client.RealmsClient;
 import com.mojang.realmsclient.gui.RealmsDataFetcher;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+
+import net.minecraft.SharedConstants;
 import net.minecraft.client.User;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -52,7 +54,7 @@ public class AuthUtils {
         client.user = session;
         boolean isDeveloperMode = client.isOfflineDeveloperMode();
         String accessToken = session.getAccessToken();
-        MinecraftServicesDiscoveryService discoveryService = MinecraftServicesDiscoveryService.create(client.getProxy(), !isDeveloperMode);
+        MinecraftServicesDiscoveryService discoveryService = MinecraftServicesDiscoveryService.create(client.getProxy(), SharedConstants.getCurrentVersion().id());
         client.userApiService = isDeveloperMode ? UserApiService.OFFLINE : discoveryService.createUserApiService(accessToken);
         client.playerSocialManager = new PlayerSocialManager(client, client.userApiService, discoveryService.createFriendsService(accessToken), client.remoteFriendListUpdateHandler);
         client.profileKeyPairManager = ProfileKeyPairManager.create(client.userApiService, session, client.gameDirectory.toPath());

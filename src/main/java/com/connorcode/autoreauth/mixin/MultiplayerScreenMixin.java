@@ -32,9 +32,9 @@ public class MultiplayerScreenMixin extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        this.hovered = renderAuthStatus(context, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+        this.hovered = renderAuthStatus(context, context.mouseX(), context.mouseY());
     }
 
     @Inject(at = @At("TAIL"), method = "tick")
